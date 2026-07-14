@@ -912,7 +912,7 @@
                   <option value="fine">Endast böter</option>
                   <option value="prisonLow">Fängelse ingår – maxstraff under 1 år</option>
                   <option value="prisonOneYear">Fängelse 1 år eller däröver föreskrivet (maxstraff ≥ 1 år)</option>
-                  <option value="minTwoYears">Minimistraff 2 år eller mer</option>
+                  <option value="minOneHalfYears">Minimistraff 1 år 6 månader eller mer</option>
                   <option value="minFourYears">Minimistraff 4 år eller mer</option>
                 </select>
               </div>
@@ -1029,7 +1029,7 @@
     </section>
 
     <footer class="footer">
-      Version 1.1 · Rättslig kontrollpunkt 14 juli 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
+      Version 1.2 · Rättslig kontrollpunkt 14 juli 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
     </footer>
   </main>
 
@@ -1294,7 +1294,7 @@
     $("#selectedTags").innerHTML = selectedOffence.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("") + `<span class="tag">${selectedOffence.prison ? "Fängelse i straffskalan – kontrollera" : "Straffskala måste kontrolleras"}</span>`;
     if ($("#penalty").value === "unknown") {
       if (selectedOffence.minMonths >= 48) $("#penalty").value = "minFourYears";
-      else if (selectedOffence.minMonths >= 24) $("#penalty").value = "minTwoYears";
+      else if (selectedOffence.minMonths >= 18) $("#penalty").value = "minOneHalfYears";
       else if (selectedOffence.maxUnderOneYear) $("#penalty").value = "prisonLow";
       else if (selectedOffence.prison) $("#penalty").value = "prisonOneYear";
     }
@@ -1335,9 +1335,9 @@
     };
   }
 
-  function canImprison(penalty) { return ["prisonLow","prisonOneYear","minTwoYears","minFourYears"].includes(penalty); }
-  function custodyEligible(penalty) { return ["prisonOneYear","minTwoYears","minFourYears"].includes(penalty); }
-  function presumptionDetention(penalty) { return ["minTwoYears","minFourYears"].includes(penalty); }
+  function canImprison(penalty) { return ["prisonLow","prisonOneYear","minOneHalfYears","minFourYears"].includes(penalty); }
+  function custodyEligible(penalty) { return ["prisonOneYear","minOneHalfYears","minFourYears"].includes(penalty); }
+  function presumptionDetention(penalty) { return ["minOneHalfYears","minFourYears"].includes(penalty); }
   function reasonableOrMore(s) { return ["reasonable","probable"].includes(s); }
   function probable(s) { return s === "probable"; }
 
@@ -1377,7 +1377,7 @@
       may.push({t:"Kontakta åklagare om anhållande och häktningsskäl",d:"Fängelse ett år eller däröver är föreskrivet för brottet. Bedöm flykt-, kollusions- och recidivfara samt proportionalitet. Åklagare beslutar anhållande och domstol häktning.",l:"24 kap. 1, 6 och 12 §§ RB",u:URLS.rb});
     }
     if (probable(f.suspicion) && presumptionDetention(f.penalty)) {
-      may.push({t:"Beakta häktningspresumtionen vid minimistraff 2 år",d:"Vid brott med minst två års fängelse i straffskalans botten ska häktning ske om det inte är uppenbart att skäl saknas. För person under 18 år krävs ändå synnerliga skäl.",l:"24 kap. 1 § andra stycket RB",u:URLS.rb});
+      may.push({t:"Beakta häktningspresumtionen vid minimistraff 1 år 6 månader",d:"Om det för brottet inte är föreskrivet lindrigare straff än fängelse i ett år och sex månader ska häktning ske, om det inte är uppenbart att skäl till häktning saknas. För person under 18 år krävs ändå synnerliga skäl.",l:"24 kap. 1 § andra stycket RB",u:URLS.rb});
     }
     if (reasonableOrMore(f.suspicion) && presumptionDetention(f.penalty)) {
       may.push({t:"Överväg om hemliga tvångsmedel kan aktualiseras",d:`Brottets allvar kan öppna för hemlig avlyssning/övervakning${f.penalty === "minFourYears" ? " och hemlig rumsavlyssning" : ""}. Kräver synnerlig vikt för utredningen, proportionalitet och normalt domstolsbeslut efter åklagaransökan.`,l:"27 kap. 18–20 e §§ RB; lag (2020:62) om hemlig dataavläsning",u:URLS.rb});
