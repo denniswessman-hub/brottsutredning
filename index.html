@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Interaktivt lagstöd för svenska brottsutredningar från initiala åtgärder till åtalsbeslut.">
-  <meta name="theme-color" content="#0b1727">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1727">
   <title>Brottsutredning – interaktivt lagstöd</title>
   <style>
     :root {
@@ -786,6 +787,11 @@
       .timeline::before { left: 21px; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
     @media print {
       :root { color-scheme: light; --bg: white; --surface: white; --text: #111; --muted: #444; --border: #bbb; }
       body { background: white; }
@@ -827,10 +833,10 @@
 
     <nav class="tabbar" aria-label="Huvudnavigering" role="tablist">
       <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-case" id="tab-case" data-tab="case">Ärendestöd</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-measures" id="tab-measures" data-tab="measures">Tvångsmedel</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-process" id="tab-process" data-tab="process">Processen</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-laws" id="tab-laws" data-tab="laws">Lagrum</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sources" id="tab-sources" data-tab="sources">Källor</button>
+      <button class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-measures" id="tab-measures" data-tab="measures">Tvångsmedel</button>
+      <button class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-process" id="tab-process" data-tab="process">Processen</button>
+      <button class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-laws" id="tab-laws" data-tab="laws">Lagrum</button>
+      <button class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-sources" id="tab-sources" data-tab="sources">Källor</button>
     </nav>
 
     <section class="tab-panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case">
@@ -843,7 +849,7 @@
             <label class="search-label" for="offenceSearch">Misstänkt brott</label>
             <div class="search-box">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input id="offenceSearch" type="search" autocomplete="off" placeholder="Exempel: misshandel, stöld, olaga hot …" aria-autocomplete="list" aria-controls="suggestions">
+              <input id="offenceSearch" type="search" autocomplete="off" placeholder="Exempel: misshandel, stöld, olaga hot …" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
               <button class="clear-search" id="clearSearch" type="button" aria-label="Rensa brottssökning">✕</button>
             </div>
             <div class="suggestions" id="suggestions" role="listbox" hidden></div>
@@ -904,10 +910,10 @@
                 <select id="penalty" name="penalty">
                   <option value="unknown">Inte kontrollerad</option>
                   <option value="fine">Endast böter</option>
-                  <option value="prison">Fängelse ingår i straffskalan</option>
-                  <option value="oneYear">Fängelse i minst 1 år</option>
-                  <option value="oneHalfYear">Fängelse i minst 1 år 6 mån.</option>
-                  <option value="fourYears">Fängelse i minst 4 år</option>
+                  <option value="prisonLow">Fängelse ingår – maxstraff under 1 år</option>
+                  <option value="prisonOneYear">Fängelse 1 år eller däröver föreskrivet (maxstraff ≥ 1 år)</option>
+                  <option value="minTwoYears">Minimistraff 2 år eller mer</option>
+                  <option value="minFourYears">Minimistraff 4 år eller mer</option>
                 </select>
               </div>
 
@@ -916,7 +922,7 @@
                 <select id="custody" name="custody">
                   <option value="none">Nej</option>
                   <option value="arrested">Gripen</option>
-                  <option value="detained">Anhåll/en</option>
+                  <option value="detained">Anhållen</option>
                   <option value="remanded">Häktad</option>
                 </select>
               </div>
@@ -1023,7 +1029,7 @@
     </section>
 
     <footer class="footer">
-      Version 1.0 · Rättslig kontrollpunkt 14 juli 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
+      Version 1.1 · Rättslig kontrollpunkt 14 juli 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
     </footer>
   </main>
 
@@ -1048,7 +1054,7 @@
   const offences = [
     {id:"assault", name:"Misshandel", aliases:["slag","spark","våld","misshandel normalgraden"], law:"3 kap. 5 § brottsbalken", prison:true, minMonths:0, tags:["våldsbrott","personskada"], note:"Kontrollera skadebild, uppsåt, nödvärn och eventuell grov rubricering.", evidence:"Dokumentera skador och skyddsläge tidigt. Fotografering, journalinhämtning, vittnen, kläder, tillhyggen, DNA och alternativa skadeförklaringar kan vara centrala."},
     {id:"gross-assault", name:"Grov misshandel", aliases:["synnerligen grov misshandel","allvarlig misshandel"], law:"3 kap. 6 § brottsbalken", prison:true, minMonths:18, tags:["grovt våldsbrott","åklagarledd FU"], note:"Allvarlighetsgrad, livsfarlighet, svår kroppsskada och särskild hänsynslöshet måste värderas.", evidence:"Säkra brottsplats och medicinsk dokumentation. Kontakta åklagare tidigt; överväg frihetsberövande, teknisk undersökning, beslag och skyddsåtgärder."},
-    {id:"murder", name:"Mord", aliases:["dödligt våld","dödande","mordförsök"], law:"3 kap. 1 § brottsbalken", prison:true, minMonths:48, tags:["dödligt våld","grovt brott"], note:"Avspärra, rädda liv, säkra spår och kontakta jouråklagare/kriminalteknik omedelbart.", evidence:"Behandla platsen som potentiell mordplats. Logga alla inträden, säkra digitala spår och pröva systematiskt alternativa händelseförlopp."},
+    {id:"murder", name:"Mord", aliases:["dödligt våld","dödande","mordförsök"], law:"3 kap. 1 § brottsbalken", prison:true, minMonths:120, tags:["dödligt våld","grovt brott"], note:"Avspärra, rädda liv, säkra spår och kontakta jouråklagare/kriminalteknik omedelbart. Vid försök gäller en annan straffskala – kontrollera 23 kap. 1 § BrB.", evidence:"Behandla platsen som potentiell mordplats. Logga alla inträden, säkra digitala spår och pröva systematiskt alternativa händelseförlopp."},
     {id:"threat", name:"Olaga hot", aliases:["hot","dödshot","hotmeddelande"], law:"4 kap. 5 § brottsbalken", prison:true, minMonths:0, tags:["fridsbrott","riskbedömning"], note:"Utred hotets innehåll, allvar, kontext, förmåga och om hotet varit ägnat att framkalla allvarlig rädsla.", evidence:"Säkra originalmeddelanden, skärminspelning, metadata, vittnen och omedelbar hot- och riskbedömning. Överväg kontaktförbud och skyddsåtgärder."},
     {id:"harassment", name:"Ofredande", aliases:["trakasserier","antastande","störande kontakter"], law:"4 kap. 7 § brottsbalken", prison:true, minMonths:0, tags:["fridsbrott"], note:"Klargör handlingssätt, intensitet, upprepning och om beteendet varit hänsynslöst.", evidence:"Dokumentera kontaktmönster, tidslinje, tekniska uppgifter, vittnen och målsägandens reaktion."},
     {id:"stalking", name:"Olaga förföljelse", aliases:["stalkning","stalking","förföljelse"], law:"4 kap. 4 b § brottsbalken", prison:true, minMonths:0, tags:["upprepad brottslighet","riskbedömning"], note:"Kräver en serie brottsliga gärningar. Bygg en kronologisk gärningsmatris.", evidence:"Sammanställ samtliga delgärningar, tidigare anmälningar, kontaktförbud, digitala kontakter och riskindikatorer."},
@@ -1058,8 +1064,8 @@
     {id:"rape", name:"Våldtäkt", aliases:["sexuellt övergrepp","våldtäkt mot barn"], law:"6 kap. 1 § brottsbalken", prison:true, minMonths:36, tags:["sexualbrott","skyddsbehov"], note:"Kontrollera exakt rubricering och ålder. Målsägandebiträde och särskilda skyddsåtgärder aktualiseras ofta.", evidence:"Prioritera trygghet och specialiserat förhör. Säkra rättsintyg, spårsäkring, kläder, digital kommunikation och tidskritisk medicinsk bevisning utan onödiga upprepade förhör."},
     {id:"sexual-molestation", name:"Sexuellt ofredande", aliases:["tafsning","sexuellt antastande"], law:"6 kap. 10 § brottsbalken", prison:true, minMonths:0, tags:["sexualbrott"], note:"Klargör konkret handling, sexuell prägel, ålder och om annan sexualbrottsrubricering är aktuell.", evidence:"Dokumentera målsägandens fria berättelse, vittnen, kamera, meddelanden och eventuell berörings-/DNA-bevisning."},
     {id:"theft", name:"Stöld", aliases:["snatteri","butiksstöld","cykelstöld"], law:"8 kap. 1 § brottsbalken", prison:true, minMonths:0, tags:["tillgreppsbrott"], note:"Kontrollera olovligt tagande, tillägnelseuppsåt, besittning och värde.", evidence:"Säkra gods, ägaruppgifter, kvitto/serienummer, övervakningsfilm, iakttagelser och sammanhängande besittningskedja."},
-    {id:"petty-theft", name:"Ringa stöld", aliases:["snatteri","ringa tillgrepp"], law:"8 kap. 2 § brottsbalken", prison:true, minMonths:0, tags:["mängdbrott","snabbförfarande"], note:"Utred värde och övriga omständigheter; benämningen snatteri är äldre terminologi.", evidence:"Färdigställ om möjligt direkt: gods, värdeintyg, butiksvittne, film, erkännande/förhör och identitet."},
-    {id:"burglary", name:"Inbrottsstöld", aliases:["inbrott","bostadsinbrott"], law:"8 kap. brottsbalken – kontrollera exakt paragraf", prison:true, minMonths:0, tags:["tillgreppsbrott","brottsplats"], note:"Exakt rubricering beror på plats, intrång och omständigheter. Kontrollera gällande lagtext.", evidence:"Spärra av relevant område, dokumentera brytmärken och sök DNA, fingeravtryck, verktygsspår, kameror, stöldgods och flyktväg."},
+    {id:"petty-theft", name:"Ringa stöld", aliases:["snatteri","ringa tillgrepp"], law:"8 kap. 2 § brottsbalken", prison:true, minMonths:0, maxUnderOneYear:true, tags:["mängdbrott","snabbförfarande"], note:"Utred värde och övriga omständigheter; benämningen snatteri är äldre terminologi.", evidence:"Färdigställ om möjligt direkt: gods, värdeintyg, butiksvittne, film, erkännande/förhör och identitet."},
+    {id:"burglary", name:"Inbrottsstöld", aliases:["inbrott","bostadsinbrott"], law:"8 kap. 4 a § brottsbalken", prison:true, minMonths:12, tags:["tillgreppsbrott","brottsplats"], note:"Inbrottsstöld avser intrång i bostad eller liknande boendemiljö. Vid annat inbrott kan stöld/grov stöld aktualiseras – kontrollera gällande lagtext.", evidence:"Spärra av relevant område, dokumentera brytmärken och sök DNA, fingeravtryck, verktygsspår, kameror, stöldgods och flyktväg."},
     {id:"robbery", name:"Rån", aliases:["personrån","butiksrån","väpnat rån"], law:"8 kap. 5 § brottsbalken", prison:true, minMonths:18, tags:["våldsbrott","tillgreppsbrott"], note:"Klargör våld/hot, tillgrepp, vapen, skador och om grovt rån aktualiseras.", evidence:"Säkra plats, signalement, flyktväg, kamera, spår, vapen, gods och tidiga separata förhör. Kontakta åklagare tidigt."},
     {id:"vehicle-taking", name:"Tillgrepp av fortskaffningsmedel", aliases:["bil tillgrepp","bilstöld","olovligt brukande bil"], law:"8 kap. 7 § brottsbalken", prison:true, minMonths:0, tags:["fordon","tillgreppsbrott"], note:"Klargör tillägnelseuppsåt jämfört med tillfälligt brukande och eventuell stöld av innehåll.", evidence:"Efterlysning, fordonsdata, nycklar, DNA/fingeravtryck, kamera, positionsdata och skadebild."},
     {id:"fraud", name:"Bedrägeri", aliases:["bluff","swishbedrägeri","nätbedrägeri","annonsbedrägeri"], law:"9 kap. 1 § brottsbalken", prison:true, minMonths:0, tags:["förmögenhetsbrott","digital bevisning"], note:"Strukturera vilseledande, disposition, vinning, skada och uppsåt.", evidence:"Säkra bankspår, konton, IP-/abonnemangsuppgifter, annonser, chattar, avtal och tidslinje. Överväg snabbt beslag/penningbeslag och kontakt med bank via rätt kanal."},
@@ -1068,9 +1074,9 @@
     {id:"damage", name:"Skadegörelse", aliases:["vandalisering","klotter","sönderslaget"], law:"12 kap. 1 § brottsbalken", prison:true, minMonths:0, tags:["egendomsbrott"], note:"Klargör ägande, skada, kostnad, uppsåt och eventuell grov/ringa grad.", evidence:"Fotografera före reparation, dokumentera kostnad, verktygsspår, kamera, vittnen och samband med annan brottslighet."},
     {id:"arson", name:"Mordbrand", aliases:["anlagd brand","brandbrott"], law:"13 kap. 1 § brottsbalken", prison:true, minMonths:24, tags:["allmänfarligt brott","brandplats"], note:"Avspärra och samverka med räddningstjänst. Kontakta åklagare och brand-/kriminalteknisk kompetens tidigt.", evidence:"Säkra brandplats innan röjning, dokumentera brandförlopp, tändkällor, acceleranter, filmer, vittnen och digitala spår."},
     {id:"drug", name:"Narkotikabrott", aliases:["narkotika","droginnehav","överlåtelse narkotika","eget bruk"], law:"1 § narkotikastrafflagen (1968:64)", prison:true, minMonths:0, tags:["specialstraffrätt","beslag"], note:"Klargör gärningsform, preparat, mängd, syfte och grad. Eget bruk och innehav kräver olika bevisspår.", evidence:"Väg/fotografera/förpacka enligt rutin, provta, dokumentera besittning, kommunikation, betalningar, försäljningstecken och förverkandefrågor."},
-    {id:"dui", name:"Rattfylleri", aliases:["rattonykterhet","alkohol körning","drograttfylleri"], law:"4 § lagen (1951:649) om straff för vissa trafikbrott", prison:true, minMonths:0, tags:["trafikbrott","provtagning"], note:"Klargör förande, fordon, plats, tid, påverkan och rättslig grund för provtagning.", evidence:"Dokumentera körning och tidslinje, iakttagelser, sållnings-/bevisprov, läkemedel/droger och kedjan för provhantering."},
+    {id:"dui", name:"Rattfylleri", aliases:["rattonykterhet","alkohol körning","drograttfylleri"], law:"4 § lagen (1951:649) om straff för vissa trafikbrott", prison:true, minMonths:0, maxUnderOneYear:true, tags:["trafikbrott","provtagning"], note:"Klargör förande, fordon, plats, tid, påverkan och rättslig grund för provtagning.", evidence:"Dokumentera körning och tidslinje, iakttagelser, sållnings-/bevisprov, läkemedel/droger och kedjan för provhantering."},
     {id:"gross-dui", name:"Grovt rattfylleri", aliases:["grovt rattfylleri","mycket alkohol körning"], law:"4 a § lagen (1951:649) om straff för vissa trafikbrott", prison:true, minMonths:0, tags:["trafikbrott","allvarlig påverkan"], note:"Utred alkoholhalt/drogpåverkan, avsevärd påverkan och påtaglig fara för trafiksäkerheten.", evidence:"Säkra körsträcka, trafikmiljö, hastighet, passagerare, olycka, film och provtagning med obruten dokumentationskedja."},
-    {id:"unlawful-driving", name:"Olovlig körning", aliases:["kört utan körkort","grovt olovlig körning"], law:"3 § lagen (1951:649) om straff för vissa trafikbrott", prison:true, minMonths:0, tags:["trafikbrott"], note:"Kontrollera behörighet, återkallelse, uppsåt och om brottet är grovt.", evidence:"Dokumentera vem som faktiskt fört fordonet, registeruppgifter, nyckelinnehav, vittnen och eventuell kamera."},
+    {id:"unlawful-driving", name:"Olovlig körning", aliases:["kört utan körkort","grovt olovlig körning"], law:"3 § lagen (1951:649) om straff för vissa trafikbrott", prison:true, minMonths:0, tags:["trafikbrott"], note:"Normalgraden har endast böter i straffskalan; fängelse förutsätter grovt brott. Kontrollera behörighet, återkallelse och uppsåt.", evidence:"Dokumentera vem som faktiskt fört fordonet, registeruppgifter, nyckelinnehav, vittnen och eventuell kamera."},
     {id:"weapon", name:"Vapenbrott", aliases:["olovligt vapen","pistol","skjutvapen"], law:"9 kap. 1 § vapenlagen (1996:67)", prison:true, minMonths:0, tags:["vapen","specialstraffrätt"], note:"Kontrollera vapentyp, tillstånd, besittning, plats och grad. Grova grader har särskilda trösklar.", evidence:"Gör vapnet säkert, dokumentera exakt fyndplats och besittning, säkra DNA/fingeravtryck, ammunition, digital kommunikation och vapnets funktion."},
     {id:"public-servant", name:"Våld eller hot mot tjänsteman", aliases:["hot mot polis","våld mot polis","hot mot tjänsteman"], law:"17 kap. 1 § brottsbalken", prison:true, minMonths:0, tags:["tjänstefelsskydd","vålds-/hotbrott"], note:"Klargör tjänsteutövning, samband, våld/hot och uppsåt.", evidence:"Säkra kroppsburen film, radio-/händelseloggar, oberoende vittnen, skador och exakta uttalanden."},
     {id:"justice", name:"Övergrepp i rättssak", aliases:["hot mot vittne","påverka vittne","hämnd anmälan"], law:"17 kap. 10 § brottsbalken", prison:true, minMonths:0, tags:["rättsprocess","skyddsbehov"], note:"Klargör kopplingen till anmälan, utsaga, vittnesmål eller annan medverkan i rättsprocess.", evidence:"Säkra hot/kommunikation, bakomliggande ärende, tidsmässigt samband, skyddsbehov och eventuella medgärningsmän."},
@@ -1095,7 +1101,7 @@
       {t:"Pröva försvararbehov och insyn", d:"Anmäl behov av offentlig försvarare när förutsättningarna är uppfyllda och hantera den fortlöpande insynen enligt lag.", l:"21 kap. 3 a § och 23 kap. 18 § RB", u:URLS.rb}
     ],
     childMust: [
-      {t:"Tillämpa LUL och särskild skyndsamhet", d:"För misstänkt under 18 år gäller särskilda regler om ledning, delgivning, sexveckorsfrist och lämplig handläggare.", l:"2 och 4 §§ LUL", u:URLS.lul},
+      {t:"Tillämpa LUL och särskild skyndsamhet", d:"För misstänkt under 18 år gäller särskilda regler om ledning, delgivning och lämplig handläggare. Sexveckorsfristen för åtalsbeslut gäller vid brott med mer än sex månaders fängelse i straffskalan.", l:"2 och 4 §§ LUL", u:URLS.lul},
       {t:"Underrätta och kalla vårdnadshavare samt socialnämnd", d:"Vid skälig misstanke ska berörda vuxna och, vid fängelsebrott, socialnämnden underrättas enligt LUL:s regler och undantag.", l:"5–7 §§ LUL", u:URLS.lul},
       {t:"Pröva offentlig försvarare", d:"För person under 18 år ska offentlig försvarare normalt förordnas om behov inte uppenbart saknas.", l:"24 § LUL", u:URLS.lul}
     ],
@@ -1228,6 +1234,7 @@
     $$(".tab-btn").forEach(btn => {
       const active = btn.dataset.tab === name;
       btn.setAttribute("aria-selected", String(active));
+      btn.tabIndex = active ? 0 : -1;
     });
     $$(".tab-panel").forEach(panel => panel.hidden = panel.id !== `panel-${name}`);
     window.scrollTo({top: Math.max(0, $(".tabbar").offsetTop - 70), behavior:"smooth"});
@@ -1253,18 +1260,25 @@
     return offences.map(o => ({o, s:scoreOffence(o, query)})).filter(x => x.s > 0).sort((a,b) => b.s-a.s || a.o.name.localeCompare(b.o.name,"sv")).slice(0,8).map(x=>x.o);
   }
 
+  function setExpanded(open) {
+    $("#offenceSearch").setAttribute("aria-expanded", String(open));
+    if (!open) $("#offenceSearch").removeAttribute("aria-activedescendant");
+  }
+
   function renderSuggestions(query) {
     const list = findOffences(query);
     const box = $("#suggestions");
     suggestionIndex = -1;
-    if (!query.trim()) { box.hidden = true; return; }
+    if (!query.trim()) { box.hidden = true; setExpanded(false); return; }
     if (!list.length) {
       box.innerHTML = `<div class="empty-state">Ingen förvald brottsprofil hittades. Du kan ändå generera generellt stöd och kontrollera rubricering/straffskala manuellt.</div>`;
       box.hidden = false;
+      setExpanded(true);
       return;
     }
-    box.innerHTML = list.map((o,i) => `<button type="button" class="suggestion" role="option" data-id="${o.id}" data-index="${i}"><span><strong>${escapeHtml(o.name)}</strong><br><small>${escapeHtml(o.law)}</small></span><small>Välj</small></button>`).join("");
+    box.innerHTML = list.map((o,i) => `<button type="button" class="suggestion" role="option" id="suggestion-${i}" aria-selected="false" data-id="${o.id}" data-index="${i}"><span><strong>${escapeHtml(o.name)}</strong><br><small>${escapeHtml(o.law)}</small></span><small>Välj</small></button>`).join("");
     box.hidden = false;
+    setExpanded(true);
   }
 
   function chooseOffence(id) {
@@ -1272,16 +1286,17 @@
     if (!selectedOffence) return;
     $("#offenceSearch").value = selectedOffence.name;
     $("#suggestions").hidden = true;
+    setExpanded(false);
     $("#selectedOffence").hidden = false;
     $("#selectedName").textContent = selectedOffence.name;
     $("#selectedLaw").textContent = selectedOffence.law;
     $("#selectedNote").textContent = selectedOffence.note;
     $("#selectedTags").innerHTML = selectedOffence.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("") + `<span class="tag">${selectedOffence.prison ? "Fängelse i straffskalan – kontrollera" : "Straffskala måste kontrolleras"}</span>`;
     if ($("#penalty").value === "unknown") {
-      if (selectedOffence.minMonths >= 48) $("#penalty").value = "fourYears";
-      else if (selectedOffence.minMonths >= 18) $("#penalty").value = "oneHalfYear";
-      else if (selectedOffence.minMonths >= 12) $("#penalty").value = "oneYear";
-      else if (selectedOffence.prison) $("#penalty").value = "prison";
+      if (selectedOffence.minMonths >= 48) $("#penalty").value = "minFourYears";
+      else if (selectedOffence.minMonths >= 24) $("#penalty").value = "minTwoYears";
+      else if (selectedOffence.maxUnderOneYear) $("#penalty").value = "prisonLow";
+      else if (selectedOffence.prison) $("#penalty").value = "prisonOneYear";
     }
   }
 
@@ -1290,6 +1305,7 @@
     $("#offenceSearch").value = "";
     $("#selectedOffence").hidden = true;
     $("#suggestions").hidden = true;
+    setExpanded(false);
   }
 
   function itemHtml(item) {
@@ -1319,11 +1335,13 @@
     };
   }
 
-  function canImprison(penalty) { return ["prison","oneYear","oneHalfYear","fourYears"].includes(penalty); }
+  function canImprison(penalty) { return ["prisonLow","prisonOneYear","minTwoYears","minFourYears"].includes(penalty); }
+  function custodyEligible(penalty) { return ["prisonOneYear","minTwoYears","minFourYears"].includes(penalty); }
+  function presumptionDetention(penalty) { return ["minTwoYears","minFourYears"].includes(penalty); }
   function reasonableOrMore(s) { return ["reasonable","probable"].includes(s); }
   function probable(s) { return s === "probable"; }
 
-  function makeDecision(name, status, explanation, law) { return {name,status,explanation,law}; }
+  function makeDecision(name, status, explanation, law, url) { return {name,status,explanation,law,url:url||URLS.rb}; }
 
   function decisionStatus(role, normal, urgentAllowed=false, urgent=false) {
     if (normal === "police") return role === "patrol" || role === "pful" ? "direct" : "ful";
@@ -1355,15 +1373,21 @@
       may.push({t:"Pröva gripande på bar gärning/flyende fot",d:"Envarsgripande kan ske för brott med fängelse i straffskalan; polisman ska därefter skyndsamt pröva fortsatt frihetsberövande enligt RB.",l:"24 kap. 7 § andra stycket RB",u:URLS.rb});
     }
 
-    if (probable(f.suspicion) && ["oneYear","oneHalfYear","fourYears"].includes(f.penalty)) {
-      may.push({t:"Kontakta åklagare om anhållande och häktningsskäl",d:"Bedöm flykt-, kollusions- och recidivfara samt proportionalitet. Åklagare beslutar anhållande och domstol häktning.",l:"24 kap. 1, 6 och 12 §§ RB",u:URLS.rb});
+    if (probable(f.suspicion) && custodyEligible(f.penalty)) {
+      may.push({t:"Kontakta åklagare om anhållande och häktningsskäl",d:"Fängelse ett år eller däröver är föreskrivet för brottet. Bedöm flykt-, kollusions- och recidivfara samt proportionalitet. Åklagare beslutar anhållande och domstol häktning.",l:"24 kap. 1, 6 och 12 §§ RB",u:URLS.rb});
+    }
+    if (probable(f.suspicion) && presumptionDetention(f.penalty)) {
+      may.push({t:"Beakta häktningspresumtionen vid minimistraff 2 år",d:"Vid brott med minst två års fängelse i straffskalans botten ska häktning ske om det inte är uppenbart att skäl saknas. För person under 18 år krävs ändå synnerliga skäl.",l:"24 kap. 1 § andra stycket RB",u:URLS.rb});
+    }
+    if (reasonableOrMore(f.suspicion) && presumptionDetention(f.penalty)) {
+      may.push({t:"Överväg om hemliga tvångsmedel kan aktualiseras",d:`Brottets allvar kan öppna för hemlig avlyssning/övervakning${f.penalty === "minFourYears" ? " och hemlig rumsavlyssning" : ""}. Kräver synnerlig vikt för utredningen, proportionalitet och normalt domstolsbeslut efter åklagaransökan.`,l:"27 kap. 18–20 e §§ RB; lag (2020:62) om hemlig dataavläsning",u:URLS.rb});
     }
 
     if (f.searchObject && canImprison(f.penalty)) {
       may.push({t:"Pröva husrannsakan för bevis-/beslagsändamål",d:`Fängelse ingår i bekräftad straffskala. ${f.thirdPartyPlace ? "Åtgärd hos annan än misstänkt kräver de förstärkta rekvisiten i 28 kap. 1 § andra stycket." : "Knyt plats, ändamål och omfattning till den konkreta utredningen."}`,l:"28 kap. 1 och 5 §§ RB",u:URLS.rb});
       decisions.push(makeDecision("Husrannsakan", f.urgent && ["patrol","pful"].includes(f.role) ? "direct" : decisionStatus(f.role,"ful"), f.urgent ? "Polisman kan besluta endast vid konkret fara i dröjsmål; annars FUL/åklagare/rätt." : "Normal beslutskedja: undersökningsledare, åklagare eller rätt.", "28 kap. 4–5 §§ RB"));
-    } else {
-      no.push({t:"Ingen husrannsakan enbart på brottsmisstankens namn",d:"Utan kontrollerad fängelsestraffskala, lagligt sökändamål och platsanknytning är förutsättningarna inte visade.",l:"28 kap. 1 § RB",u:URLS.rb});
+    } else if (f.searchObject) {
+      no.push({t:"Ingen husrannsakan innan straffskalan är bekräftad",d:"Föremål av betydelse har angetts, men fängelse i straffskalan är inte kontrollerad. Utan bekräftad straffskala, lagligt sökändamål och platsanknytning är förutsättningarna inte visade.",l:"28 kap. 1 § RB",u:URLS.rb});
     }
 
     if (f.digitalEvidence && f.searchObject && canImprison(f.penalty)) {
@@ -1384,7 +1408,7 @@
       decisions.push(makeDecision("Beslag", f.urgent && ["patrol","pful"].includes(f.role) ? "direct" : decisionStatus(f.role,"ful"), f.urgent ? "Polisman kan ta i beslag vid fara i dröjsmål eller i samband med lagligen verkställd åtgärd." : "Undersökningsledare/åklagare/rätt; verkställande befattningshavare i angivna fall.", "27 kap. 4 § RB"));
     }
 
-    if (f.redHanded || (probable(f.suspicion) && ["oneYear","oneHalfYear","fourYears"].includes(f.penalty))) {
+    if (f.redHanded || (probable(f.suspicion) && custodyEligible(f.penalty))) {
       decisions.push(makeDecision("Gripande", ["patrol","pful"].includes(f.role) ? "direct" : "blocked", "Polisman beslutar endast när 24 kap. 7 § är uppfylld. Åklagare beslutar om anhållande, inte gripande.", "24 kap. 7 § RB"));
     }
 
@@ -1393,6 +1417,10 @@
     if (f.victimRisk) {
       must.push({t:"Genomför omedelbar skydds- och riskbedömning",d:"Pröva behov av skyddat boende, kontaktförbud, personskydd, vård, socialtjänst och andra tillgängliga skyddsåtgärder utan att äventyra utredningen.",l:"13 a–13 f §§ FUK; 2 § PL",u:URLS.fuk});
       should.push({t:"Planera kontakt med målsäganden säkert",d:"Bestäm säkra kontaktvägar, dokumentera riskindikatorer och undvik åtgärder som kan röja skydd eller öka hotbilden.",l:"13 f § FUK",u:URLS.fuk});
+    }
+
+    if (f.age === "unknown") {
+      should.push({t:"Fastställ den misstänktes ålder så tidigt som möjligt",d:"Ålder styr straffmyndighet, LUL:s särskilda regler, tidsfrister, underrättelser och kraven för frihetsberövande. Vid oklarhet – hantera enligt de mer skyddande reglerna tills åldern är klarlagd.",l:"1, 4 och 31 §§ LUL",u:URLS.lul});
     }
 
     if (f.evidenceRisk) {
@@ -1414,7 +1442,7 @@
     if (f.penalty === "unknown") no.push({t:"Använd inte straffskalebaserade tvångsmedel innan straffskalan verifierats",d:"Kontrollera exakt brottsgrad, paragraf, stycke och straffskala i autentisk lagtext.",l:"24 och 28 kap. RB",u:URLS.rb});
     if (f.age === "under15") {
       no.push({t:"Använd inte vuxenregler rutinmässigt mot barn under 15 år",d:"Endast de tvångsmedel som uttryckligen anges i LUL eller annan författning får användas, med särskilda villkor.",l:"35 a–36 §§ LUL",u:URLS.lul});
-      decisions.push(makeDecision("Tvångsmedel mot barn under 15", "prosecutor", "Kontrollera uttömmande LUL-regler och särskilda skäl. Ta tidig kontakt med åklagare.", "35 a–36 §§ LUL"));
+      decisions.push(makeDecision("Tvångsmedel mot barn under 15", "prosecutor", "Kontrollera uttömmande LUL-regler och särskilda skäl. Ta tidig kontakt med åklagare.", "35 a–36 §§ LUL", URLS.lul));
     }
     if (f.age === "15-17") {
       no.push({t:"Frihetsberöva inte ung person utan synnerliga skäl",d:"Anhållande och häktning av person under 18 år kräver synnerliga skäl och särskild proportionalitetsbedömning.",l:"23 § LUL",u:URLS.lul});
@@ -1436,7 +1464,7 @@
   const statusLabels = {direct:"Kan beslutas/verkställas i vald funktion – om samtliga rekvisit är uppfyllda", ful:"Kräver FUL/behörig undersökningsledare", prosecutor:"Kräver åklagare", court:"Kräver domstol", blocked:"Inte behörig i vald funktion"};
 
   function renderDecision(d) {
-    return `<article class="decision-item"><span class="decision-badge ${d.status}">${escapeHtml(statusLabels[d.status])}</span><h4>${escapeHtml(d.name)}</h4><p>${escapeHtml(d.explanation)}</p><a class="law-ref" href="${URLS.rb}" target="_blank" rel="noopener">${escapeHtml(d.law)} ↗</a></article>`;
+    return `<article class="decision-item"><span class="decision-badge ${d.status}">${escapeHtml(statusLabels[d.status])}</span><h4>${escapeHtml(d.name)}</h4><p>${escapeHtml(d.explanation)}</p><a class="law-ref" href="${d.url}" target="_blank" rel="noopener">${escapeHtml(d.law)} ↗</a></article>`;
   }
 
   function generate(event) {
@@ -1459,7 +1487,7 @@
     $("#decisionGrid").innerHTML = data.decisions.map(renderDecision).join("");
     $("#offenceSpecificText").textContent = selectedOffence ? selectedOffence.evidence : "Ingen brottsprofil har valts. Utgå från rekvisit, bevistema och den faktiska gärningen; kontrollera straffskala och eventuella specialregler i autentisk lagtext.";
     $("#results").hidden = false;
-    setTimeout(() => $("#results").scrollIntoView({behavior:"smooth", block:"start"}), 30);
+    setTimeout(() => $("#results").scrollIntoView?.({behavior:"smooth", block:"start"}), 30);
   }
 
   function resetForm() {
@@ -1483,7 +1511,26 @@
       "STOPP/VARNING:", ...data.no.map(x=>`- ${x.t} (${x.l})`), "",
       "Kontrollera alltid aktuell lagtext, beslutsbehörighet och proportionalitet före åtgärd."
     ];
-    navigator.clipboard?.writeText(lines.join("\n")).then(()=>toast("Sammanfattningen kopierades"),()=>toast("Kunde inte kopiera automatiskt"));
+    const text = lines.join("\n");
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(()=>toast("Sammanfattningen kopierades"),()=>fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    toast(ok ? "Sammanfattningen kopierades" : "Kunde inte kopiera automatiskt – markera texten manuellt");
   }
 
   function renderMeasures(filter="all") {
@@ -1512,9 +1559,35 @@
     renderLawTable();
     renderSources();
 
-    $$(".tab-btn").forEach(btn => btn.addEventListener("click", () => selectTab(btn.dataset.tab)));
+    const tabs = $$(".tab-btn");
+    tabs.forEach(btn => btn.addEventListener("click", () => selectTab(btn.dataset.tab)));
+    $(".tabbar").addEventListener("keydown", e => {
+      if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+      e.preventDefault();
+      const current = tabs.findIndex(b => b.getAttribute("aria-selected") === "true");
+      let next = current;
+      if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+      if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = tabs.length - 1;
+      selectTab(tabs[next].dataset.tab);
+      tabs[next].focus();
+    });
     $("#themeBtn").addEventListener("click", cycleTheme);
-    $("#printBtn").addEventListener("click", () => window.print());
+    $("#printBtn").addEventListener("click", () => {
+      if (!lastGenerated) { toast("Generera ett ärendestöd först – utskriften omfattar resultatdelen"); return; }
+      window.print();
+    });
+
+    const LEGAL_CHECK_DATE = new Date("2026-07-14");
+    const ageDays = Math.floor((Date.now() - LEGAL_CHECK_DATE.getTime()) / 86400000);
+    if (ageDays > 90) {
+      const banner = $(".legal-banner div");
+      const warn = document.createElement("p");
+      warn.style.margin = "6px 0 0";
+      warn.innerHTML = `<strong>Aktualitetsvarning:</strong> Den rättsliga kontrollpunkten är ${ageDays} dagar gammal. Kontrollera om berörda författningar har ändrats innan sidan används som stöd.`;
+      banner.appendChild(warn);
+    }
     $("#caseForm").addEventListener("submit", generate);
     $("#resetBtn").addEventListener("click", resetForm);
     $("#copyBtn").addEventListener("click", copySummary);
@@ -1529,12 +1602,13 @@
       if (e.key === "ArrowDown") { e.preventDefault(); suggestionIndex = Math.min(options.length-1, suggestionIndex+1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); suggestionIndex = Math.max(0, suggestionIndex-1); }
       else if (e.key === "Enter" && suggestionIndex >= 0) { e.preventDefault(); options[suggestionIndex].click(); return; }
-      else if (e.key === "Escape") { $("#suggestions").hidden = true; return; }
-      options.forEach((o,i)=>o.classList.toggle("active",i===suggestionIndex));
-      options[suggestionIndex]?.scrollIntoView({block:"nearest"});
+      else if (e.key === "Escape") { $("#suggestions").hidden = true; setExpanded(false); return; }
+      options.forEach((o,i)=>{ const active = i===suggestionIndex; o.classList.toggle("active",active); o.setAttribute("aria-selected", String(active)); });
+      const current = options[suggestionIndex];
+      if (current) { current.scrollIntoView({block:"nearest"}); search.setAttribute("aria-activedescendant", current.id); }
     });
     $("#suggestions").addEventListener("click", e => { const btn=e.target.closest(".suggestion"); if(btn) chooseOffence(btn.dataset.id); });
-    document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) $("#suggestions").hidden = true; });
+    document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) { $("#suggestions").hidden = true; setExpanded(false); } });
 
     $("#measureFilters").addEventListener("click", e => {
       const btn = e.target.closest(".chip-btn"); if (!btn) return;
