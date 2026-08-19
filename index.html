@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-theme="system" data-version="2.0.0">
+<html lang="sv" data-theme="system" data-version="2.1.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1011,6 +1011,144 @@
     .action-card.should { border-top: 3px solid var(--should); }
     .action-card.no { border-top: 3px solid var(--no); }
 
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .stop-first {
+      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--no) 42%, var(--border));
+      border-left: 5px solid var(--no);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+    .stop-first-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--no-soft);
+    }
+    .stop-first-head h3 { margin: 0; color: var(--no); font-size: 1rem; }
+    .stop-first-head span { color: var(--muted); font-size: .78rem; font-weight: 750; }
+    .stop-list { padding: 7px 12px 10px; }
+    .stop-item { border-bottom: 1px solid var(--border); }
+    .stop-item:last-child { border-bottom: 0; }
+    .stop-item summary {
+      position: relative;
+      padding: 11px 30px 11px 3px;
+      cursor: pointer;
+      list-style: none;
+      font-size: .86rem;
+      font-weight: 820;
+    }
+    .stop-item summary::-webkit-details-marker { display: none; }
+    .stop-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 8px;
+      color: var(--no);
+      font-size: 1.1rem;
+    }
+    .stop-item[open] summary::after { content: "−"; }
+    .stop-item-body { padding: 0 30px 12px 3px; }
+    .stop-item-body p { margin: 0; color: var(--muted); font-size: .79rem; }
+
+    .next-step-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding: 17px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface) 65%);
+    }
+    .next-step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      background: var(--primary);
+      font-size: .78rem;
+      font-weight: 900;
+    }
+    .next-step-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .next-step-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 20px 0 10px;
+    }
+    .checklist-head h3 { margin: 0; font-size: 1.05rem; }
+    .checklist-progress { min-width: 180px; text-align: right; }
+    .checklist-progress span { display: block; margin-bottom: 5px; color: var(--muted); font-size: .76rem; font-weight: 750; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: var(--border); }
+    .progress-bar { width: 0; height: 100%; border-radius: inherit; background: var(--must); transition: width .2s ease; }
+    .checklist-columns { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .checklist-list { margin: 0; padding: 8px; list-style: none; }
+    .checklist-item {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 9px;
+      align-items: start;
+      padding: 11px;
+      border-radius: 11px;
+    }
+    .checklist-item + .checklist-item { margin-top: 3px; }
+    .checklist-item:hover { background: var(--surface-2); }
+    .checklist-item input {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--must);
+    }
+    .checklist-item strong { display: block; font-size: .87rem; }
+    .checklist-item p { margin: 3px 0 0; color: var(--muted); font-size: .79rem; }
+    .checklist-item.is-done strong { text-decoration: line-through; color: var(--muted); }
+    .checklist-item.is-done { opacity: .72; }
+
+    .decision-template {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+    .decision-template-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .decision-template h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .decision-template p { margin: 0; color: var(--muted); font-size: .79rem; }
+    .decision-template textarea {
+      width: 100%;
+      min-height: 300px;
+      resize: vertical;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--surface-2);
+      font: 500 .82rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .decision-template textarea:focus { outline: 3px solid var(--focus); border-color: var(--primary); }
+    .session-note { margin-top: 8px !important; }
+
     .panel-intro { margin: 2px 0 18px; }
     .panel-intro h2 { margin: 0 0 5px; font-size: 1.35rem; }
     .panel-intro p { margin: 0; max-width: 760px; color: var(--muted); }
@@ -1044,6 +1182,12 @@
       .control-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .control-list li:last-child { grid-column: 1 / -1; }
       .measure-grid { grid-template-columns: 1fr; }
+      .checklist-columns { grid-template-columns: 1fr; }
+      .checklist-head, .decision-template-head { align-items: stretch; flex-direction: column; }
+      .checklist-progress { min-width: 0; text-align: left; }
+      .result-actions { justify-content: flex-start; }
+      .next-step-card { grid-template-columns: 1fr; }
+      .next-step-number { width: auto; height: 27px; padding: 0 9px; justify-self: start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1057,8 +1201,10 @@
       .app-header, .tabbar, .legal-banner, .hero-grid, .toolbar, .footer, .no-print, .toast { display: none !important; }
       .shell { max-width: none; padding: 0; }
       .results { display: block !important; margin: 0; }
-      .action-card, .decision-item { break-inside: avoid; box-shadow: none; }
+      .action-card, .decision-item, .stop-first, .next-step-card, .decision-template { break-inside: avoid; box-shadow: none; }
       .action-columns { grid-template-columns: 1fr 1fr; }
+      .checklist-columns { grid-template-columns: 1fr 1fr; }
+      .decision-template textarea { min-height: 240px; border: 1px solid #bbb; }
       a { color: inherit; text-decoration: none; }
     }
   </style>
@@ -1230,14 +1376,33 @@
         </aside>
       </div>
 
-      <section class="results" id="results" aria-live="polite" hidden>
+      <section class="results" id="results" aria-labelledby="resultTitle" hidden>
         <div class="results-head">
           <div>
-            <h2 id="resultTitle">Situationsanpassat stöd</h2>
+            <h2 id="resultTitle" tabindex="-1">Situationsanpassat stöd</h2>
             <p id="resultContext"></p>
           </div>
-          <button class="text-btn no-print" id="copyBtn" type="button">Kopiera sammanfattning</button>
+          <div class="result-actions no-print">
+            <button class="text-btn" id="copyBtn" type="button">Kopiera sammanfattning</button>
+          </div>
         </div>
+
+        <section class="stop-first" aria-labelledby="stopTitle">
+          <div class="stop-first-head">
+            <h3 id="stopTitle">Stopp – kontrollera före åtgärd</h3>
+            <span id="stopCount">0 stoppregler</span>
+          </div>
+          <div class="stop-list" id="stopList"></div>
+        </section>
+
+        <section class="next-step-card" aria-labelledby="nextStepTitle">
+          <div class="next-step-number" aria-hidden="true">NU</div>
+          <div>
+            <h3 id="nextStepTitle">Nästa steg</h3>
+            <p id="nextStepText"></p>
+            <a class="law-ref" id="nextStepLaw" href="#" target="_blank" rel="noopener"></a>
+          </div>
+        </section>
 
         <div class="result-summary">
           <div class="summary-stat"><b id="mustCount">0</b><span>Ska-åtgärder</span></div>
@@ -1246,17 +1411,40 @@
           <div class="summary-stat"><b id="warningCount">0</b><span>Förbud/varningar</span></div>
         </div>
 
-        <div class="action-columns">
-          <article class="action-card must"><header><h3>SKA göra</h3><span id="mustBadge">0 punkter</span></header><ul class="action-list" id="mustList"></ul></article>
-          <article class="action-card may"><header><h3>FÅR / KAN göra</h3><span id="mayBadge">0 punkter</span></header><ul class="action-list" id="mayList"></ul></article>
-          <article class="action-card should"><header><h3>BÖR göra</h3><span id="shouldBadge">0 punkter</span></header><ul class="action-list" id="shouldList"></ul></article>
-          <article class="action-card no"><header><h3>FÅR INTE / STOPP</h3><span id="noBadge">0 punkter</span></header><ul class="action-list" id="noList"></ul></article>
+        <div class="checklist-head">
+          <div>
+            <h3>Arbetschecklista</h3>
+            <p class="section-kicker">Markeringarna gäller bara i den öppna sidan och sparas inte.</p>
+          </div>
+          <div class="checklist-progress" aria-live="polite">
+            <span id="progressText">0 av 0 markerade</span>
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="action-columns checklist-columns">
+          <article class="action-card must"><header><h3>SKA göra</h3><span id="mustBadge">0 punkter</span></header><ul class="checklist-list" id="mustList"></ul></article>
+          <article class="action-card should"><header><h3>BÖR göra</h3><span id="shouldBadge">0 punkter</span></header><ul class="checklist-list" id="shouldList"></ul></article>
+          <article class="action-card may"><header><h3>FÅR / KAN göra</h3><span id="mayBadge">0 punkter</span></header><ul class="checklist-list" id="mayList"></ul></article>
         </div>
 
         <section class="decision-section">
           <h2 class="section-title">Beslutsbehörighet i vald situation</h2>
           <p class="section-kicker">Visar normal beslutsnivå. Brådskande undantag gäller bara när lagens särskilda rekvisit är uppfyllda och dokumenterade.</p>
           <div class="decision-grid" id="decisionGrid"></div>
+        </section>
+
+        <section class="decision-template" aria-labelledby="decisionTemplateTitle">
+          <div class="decision-template-head">
+            <div>
+              <h2 id="decisionTemplateTitle">Kopierbart beslutsunderlag</h2>
+              <p>Fyll i de konkreta omständigheterna. Texten sparas inte och ersätter inte krav på dokumentation i verksamhetens system.</p>
+            </div>
+            <button class="primary-btn no-print" id="copyDecisionBtn" type="button">Kopiera beslutsunderlag</button>
+          </div>
+          <label class="sr-only" for="decisionTemplateText">Redigerbart beslutsunderlag</label>
+          <textarea id="decisionTemplateText" spellcheck="true"></textarea>
+          <p class="session-note">Använd inte personnummer eller andra känsliga personuppgifter på en delad enhet.</p>
         </section>
 
         <div class="notice-card" id="offenceSpecific"><h3>Brottsspecifika utredningsspår</h3><p id="offenceSpecificText"></p></div>
@@ -1306,7 +1494,7 @@
     </section>
 
     <footer class="footer">
-      Version 2.0 · Rättslig kontrollpunkt 19 augusti 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
+      Version 2.1 · Rättslig kontrollpunkt 19 augusti 2026 · Fristående HTML utan externa bibliotek · Kontrollera alltid autentisk lagtext före beslut.
     </footer>
   </main>
 
@@ -1489,6 +1677,7 @@
   let selectedOffence = null;
   let suggestionIndex = -1;
   let lastGenerated = null;
+  let checklistDone = new Set();
 
   function toast(message) {
     const el = $("#toast");
@@ -1584,8 +1773,18 @@
     setExpanded(false);
   }
 
-  function itemHtml(item) {
-    return `<li><strong>${escapeHtml(item.t)}</strong><p>${escapeHtml(item.d)}</p><a class="law-ref" href="${item.u || URLS.rb}" target="_blank" rel="noopener">${escapeHtml(item.l)} ↗</a></li>`;
+  function checklistItemHtml(item, group, index) {
+    const key = `${group}-${index}`;
+    const inputId = `check-${key}`;
+    const checked = checklistDone.has(key);
+    return `<li class="checklist-item${checked ? " is-done" : ""}" data-key="${key}">
+      <input id="${inputId}" type="checkbox" data-check-key="${key}" ${checked ? "checked" : ""} aria-label="Markera ${escapeHtml(item.t)} som genomgången">
+      <div><label for="${inputId}"><strong>${escapeHtml(item.t)}</strong></label><p>${escapeHtml(item.d)}</p><a class="law-ref" href="${item.u || URLS.rb}" target="_blank" rel="noopener">${escapeHtml(item.l)} ↗</a></div>
+    </li>`;
+  }
+
+  function stopItemHtml(item, index) {
+    return `<details class="stop-item" ${index === 0 ? "open" : ""}><summary>${escapeHtml(item.t)}</summary><div class="stop-item-body"><p>${escapeHtml(item.d)}</p><a class="law-ref" href="${item.u || URLS.rb}" target="_blank" rel="noopener">${escapeHtml(item.l)} ↗</a></div></details>`;
   }
 
   function addUnique(list, items) {
@@ -1699,6 +1898,10 @@
       should.push({t:"Fastställ den misstänktes ålder så tidigt som möjligt",d:"Ålder styr straffmyndighet, LUL:s särskilda regler, tidsfrister, underrättelser och kraven för frihetsberövande. Vid oklarhet – hantera enligt de mer skyddande reglerna tills åldern är klarlagd.",l:"1, 4 och 31 §§ LUL",u:URLS.lul});
     }
 
+    if (f.penalty === "unknown") {
+      must.push({t:"Verifiera rubricering och exakt straffskala",d:"Kontrollera brottsgrad, paragraf, stycke och straffskala i autentisk lagtext innan en straffskalebaserad åtgärd övervägs.",l:"Aktuell brottsbestämmelse; 24 och 28 kap. RB",u:selectedOffence?.url || URLS.brb});
+    }
+
     if (f.evidenceRisk) {
       should.push({t:"Prioritera bevis som riskerar att försvinna",d:"Kamera, elektroniska loggar, meddelanden, kroppsspår, minnesbilder och föremål kan vara tidskritiska. Dokumentera varför ordningen valts.",l:"23 kap. 4 § RB",u:URLS.rb});
     }
@@ -1743,27 +1946,117 @@
     return `<article class="decision-item"><span class="decision-badge ${d.status}">${escapeHtml(statusLabels[d.status])}</span><h4>${escapeHtml(d.name)}</h4><p>${escapeHtml(d.explanation)}</p><a class="law-ref" href="${d.url}" target="_blank" rel="noopener">${escapeHtml(d.law)} ↗</a></article>`;
   }
 
+  function buildChecklistQueue(f, data) {
+    const entries = ["must","should","may"].flatMap(group => data[group].map((item,index) => ({group,index,key:`${group}-${index}`,item})));
+    const find = (group, text) => entries.find(entry => entry.group === group && entry.item.t.includes(text));
+    let preferred = null;
+    if (f.victimRisk) preferred = find("must", "omedelbar skydds-");
+    if (!preferred && (f.inProgress || f.phase === "initial")) preferred = find("must", "Skydda liv");
+    if (!preferred && f.penalty === "unknown") preferred = find("must", "Verifiera rubricering");
+    if (!preferred && ["arrested","detained","remanded"].includes(f.custody)) preferred = find("must", "För den gripne");
+    if (!preferred && reasonableOrMore(f.suspicion)) preferred = find("must", "Underrätta om den konkreta misstanken");
+    if (!preferred && f.age === "unknown") preferred = find("should", "Fastställ den misstänktes ålder");
+    if (!preferred && f.phase === "final") preferred = find("must", "Genomför slutunderrättelse");
+    preferred ||= entries[0];
+    return preferred ? [preferred, ...entries.filter(entry => entry.key !== preferred.key)] : entries;
+  }
+
+  function updateChecklistProgress() {
+    if (!lastGenerated) return;
+    const queue = lastGenerated.queue || [];
+    const done = queue.filter(entry => checklistDone.has(entry.key)).length;
+    const percent = queue.length ? Math.round(done / queue.length * 100) : 0;
+    $("#progressText").textContent = `${done} av ${queue.length} markerade`;
+    $("#progressBar").style.width = `${percent}%`;
+    const next = queue.find(entry => !checklistDone.has(entry.key));
+    const title = $("#nextStepTitle"), text = $("#nextStepText"), law = $("#nextStepLaw");
+    if (!next) {
+      title.textContent = "Checklistan är genomgången";
+      text.textContent = "Gör en avslutande kontroll av stoppregler, beslutsbehörighet, proportionalitet och dokumentation.";
+      law.hidden = true;
+      return;
+    }
+    title.textContent = next.item.t;
+    text.textContent = next.item.d;
+    law.textContent = `${next.item.l} ↗`;
+    law.href = next.item.u || URLS.rb;
+    law.hidden = false;
+  }
+
+  function renderChecklist(f, data) {
+    ["must","should","may"].forEach(group => {
+      $("#"+group+"List").innerHTML = data[group].map((item,index) => checklistItemHtml(item,group,index)).join("") || `<li class="checklist-item"><div></div><div><strong>Inga särskilda punkter</strong><p>Kontrollera valda fakta.</p></div></li>`;
+      $("#"+group+"Badge").textContent = `${data[group].length} punkter`;
+    });
+    $("#stopList").innerHTML = data.no.map(stopItemHtml).join("");
+    $("#stopCount").textContent = `${data.no.length} stoppregler`;
+    lastGenerated.queue = buildChecklistQueue(f,data);
+    updateChecklistProgress();
+  }
+
+  function decisionTemplate(f, offence, next) {
+    const offenceName = offence?.name || $("#offenceSearch").value.trim() || "[fyll i preliminär rubricering]";
+    const offenceLaw = offence?.law || "[kontrollera exakt paragraf och brottsgrad]";
+    const suggestedAction = next?.item?.t || "[fyll i åtgärd eller beslut]";
+    return [
+      "BESLUTSUNDERLAG – UTKAST",
+      "",
+      `ÅTGÄRD/BESLUT: ${suggestedAction}`,
+      `PRELIMINÄR RUBRICERING: ${offenceName} – ${offenceLaw}`,
+      `MISSTANKEGRAD: ${suspicionLabels[f.suspicion]}`,
+      `FAS OCH FUNKTION: ${phaseLabels[f.phase]} – ${roleLabels[f.role]}`,
+      "",
+      "ÄNDAMÅL MED ÅTGÄRDEN:",
+      "[Beskriv vilket konkret utrednings- eller skyddsändamål som ska uppnås.]",
+      "",
+      "KONKRETA OMSTÄNDIGHETER:",
+      "[Beskriv kontrollerbara omständigheter som uppfyller rekvisiten. Undvik slutsatser utan faktisk grund.]",
+      "",
+      "RÄTTSLIG GRUND OCH FÖRUTSÄTTNINGAR:",
+      "[Ange aktuellt lagrum, misstankegrad, straffskala och övriga särskilda rekvisit.]",
+      "",
+      "BEHOV OCH PROPORTIONALITET:",
+      "[Förklara varför åtgärden behövs, vilka mindre ingripande alternativ som övervägts och varför intrånget är försvarligt.]",
+      "",
+      "BESLUTSBEHÖRIGHET:",
+      "[Ange behörig beslutsfattare och eventuell delegation.]",
+      "",
+      "FARA I DRÖJSMÅL:",
+      "[Inte åberopad / beskriv den konkreta risken med att avvakta ordinarie beslut.]",
+      "",
+      "BESLUT, TID OCH VERKSTÄLLIGHET:",
+      "[Ange beslut, beslutsfattare, tidpunkt, verkställande person och resultat.]",
+      "",
+      "UPPFÖLJNING:",
+      "[Ange underrättelser, protokoll, omprövning, återställande eller annan fortsatt hantering.]",
+      "",
+      "Kontrollera alltid uppgifterna mot autentisk lagtext och verksamhetens dokumentationskrav."
+    ].join("\n");
+  }
+
   function generate(event) {
     event?.preventDefault();
     const f = getFacts();
     const data = buildSupport(f);
     lastGenerated = {facts:f,data,offence:selectedOffence};
+    checklistDone = new Set();
     const offenceName = selectedOffence?.name || $("#offenceSearch").value.trim() || "ej vald brottsprofil";
     $("#resultTitle").textContent = `Stöd: ${offenceName}`;
     $("#resultContext").textContent = `${roleLabels[f.role]} · ${phaseLabels[f.phase]} · ${suspicionLabels[f.suspicion]} · ${ageLabels[f.age]}`;
 
-    [["mustList","must"],["mayList","may"],["shouldList","should"],["noList","no"]].forEach(([id,key]) => {
-      $("#"+id).innerHTML = data[key].map(itemHtml).join("") || `<li><p>Inga särskilda punkter genererades. Kontrollera valda fakta.</p></li>`;
-      $("#"+key+"Badge").textContent = `${data[key].length} punkter`;
-    });
+    renderChecklist(f,data);
     $("#mustCount").textContent = data.must.length;
     $("#mayCount").textContent = data.may.length;
     $("#decisionCount").textContent = data.decisions.length;
     $("#warningCount").textContent = data.no.length;
     $("#decisionGrid").innerHTML = data.decisions.map(renderDecision).join("");
     $("#offenceSpecificText").textContent = selectedOffence ? selectedOffence.evidence : "Ingen brottsprofil har valts. Utgå från rekvisit, bevistema och den faktiska gärningen; kontrollera straffskala och eventuella specialregler i autentisk lagtext.";
+    $("#decisionTemplateText").value = decisionTemplate(f,selectedOffence,lastGenerated.queue[0]);
     $("#results").hidden = false;
-    setTimeout(() => $("#results").scrollIntoView?.({behavior:"smooth", block:"start"}), 30);
+    setTimeout(() => {
+      $("#results").scrollIntoView?.({behavior:"smooth", block:"start"});
+      $("#resultTitle").focus({preventScroll:true});
+    }, 30);
   }
 
   function resetForm() {
@@ -1771,6 +2064,8 @@
     clearOffence();
     $("#results").hidden = true;
     lastGenerated = null;
+    checklistDone = new Set();
+    $("#decisionTemplateText").value = "";
     toast("Ärendestödet är nollställt");
   }
 
@@ -1781,10 +2076,10 @@
       `BROTT: ${offence?.name || "Ej vald brottsprofil"}`,
       `KONTEXT: ${roleLabels[facts.role]}, ${phaseLabels[facts.phase]}, ${suspicionLabels[facts.suspicion]}, ${ageLabels[facts.age]}`,
       "",
+      "STOPP/VARNING:", ...data.no.map(x=>`- ${x.t} (${x.l})`), "",
       "SKA:", ...data.must.map(x=>`- ${x.t} (${x.l})`), "",
       "KAN AKTUALISERAS:", ...data.may.map(x=>`- ${x.t} (${x.l})`), "",
       "BÖR:", ...data.should.map(x=>`- ${x.t} (${x.l})`), "",
-      "STOPP/VARNING:", ...data.no.map(x=>`- ${x.t} (${x.l})`), "",
       "Kontrollera alltid aktuell lagtext, beslutsbehörighet och proportionalitet före åtgärd."
     ];
     const text = lines.join("\n");
@@ -1795,7 +2090,7 @@
     }
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, successMessage="Sammanfattningen kopierades") {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
@@ -1806,7 +2101,17 @@
     let ok = false;
     try { ok = document.execCommand("copy"); } catch (_) {}
     document.body.removeChild(ta);
-    toast(ok ? "Sammanfattningen kopierades" : "Kunde inte kopiera automatiskt – markera texten manuellt");
+    toast(ok ? successMessage : "Kunde inte kopiera automatiskt – markera texten manuellt");
+  }
+
+  function copyDecisionTemplate() {
+    const text = $("#decisionTemplateText").value.trim();
+    if (!text) { toast("Generera ett ärendestöd först"); return; }
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(()=>toast("Beslutsunderlaget kopierades"),()=>fallbackCopy(text,"Beslutsunderlaget kopierades"));
+    } else {
+      fallbackCopy(text,"Beslutsunderlaget kopierades");
+    }
   }
 
   function renderMeasures(filter="all") {
@@ -1868,7 +2173,15 @@
     $("#caseForm").addEventListener("submit", generate);
     $("#resetBtn").addEventListener("click", resetForm);
     $("#copyBtn").addEventListener("click", copySummary);
+    $("#copyDecisionBtn").addEventListener("click", copyDecisionTemplate);
     $("#clearSearch").addEventListener("click", clearOffence);
+    $("#results").addEventListener("change", e => {
+      const box = e.target.closest("[data-check-key]");
+      if (!box) return;
+      if (box.checked) checklistDone.add(box.dataset.checkKey); else checklistDone.delete(box.dataset.checkKey);
+      box.closest(".checklist-item")?.classList.toggle("is-done", box.checked);
+      updateChecklistProgress();
+    });
 
     const search = $("#offenceSearch");
     search.addEventListener("input", e => { selectedOffence = null; $("#selectedOffence").hidden = true; renderSuggestions(e.target.value); });
