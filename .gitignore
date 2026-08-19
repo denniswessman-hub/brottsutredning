@@ -1,0 +1,4 @@
+# Lokala källor och granskningsfiler ska inte publiceras.
+*.pdf
+Steg för steg.txt
+tmp/
