@@ -722,6 +722,7 @@
       color: var(--muted);
       background: var(--surface);
     }
+    #offenceSearchStatus:empty { padding: 0; border: 0; }
 
     .footer {
       margin-top: 30px;
@@ -1261,6 +1262,7 @@
               <button class="clear-search" id="clearSearch" type="button" aria-label="Rensa brottssökning">✕</button>
             </div>
             <div class="suggestions" id="suggestions" role="listbox" hidden></div>
+            <div class="empty-state" id="offenceSearchStatus" role="status"></div>
           </div>
 
           <div class="selected-offence" id="selectedOffence" hidden>
@@ -1708,7 +1710,11 @@
       btn.tabIndex = active ? 0 : -1;
     });
     $$(".tab-panel").forEach(panel => panel.hidden = panel.id !== `panel-${name}`);
-    window.scrollTo({top: Math.max(0, $(".tabbar").offsetTop - 70), behavior:"smooth"});
+    window.scrollTo({top: Math.max(0, $(".tabbar").offsetTop - 70), behavior:scrollBehavior()});
+  }
+
+  function scrollBehavior() {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
   }
 
   function scoreOffence(offence, query) {
@@ -1736,18 +1742,23 @@
     if (!open) $("#offenceSearch").removeAttribute("aria-activedescendant");
   }
 
+  function closeSuggestions() {
+    $("#suggestions").hidden = true;
+    $("#offenceSearchStatus").textContent = "";
+    suggestionIndex = -1;
+    setExpanded(false);
+  }
+
   function renderSuggestions(query) {
     const list = findOffences(query);
     const box = $("#suggestions");
-    suggestionIndex = -1;
-    if (!query.trim()) { box.hidden = true; setExpanded(false); return; }
+    closeSuggestions();
+    if (!query.trim()) return;
     if (!list.length) {
-      box.innerHTML = `<div class="empty-state">Ingen förvald brottsprofil hittades. Du kan ändå generera generellt stöd och kontrollera rubricering/straffskala manuellt.</div>`;
-      box.hidden = false;
-      setExpanded(true);
+      $("#offenceSearchStatus").textContent = "Ingen förvald brottsprofil hittades. Du kan ändå generera generellt stöd och kontrollera rubricering/straffskala manuellt.";
       return;
     }
-    box.innerHTML = list.map((o,i) => `<button type="button" class="suggestion" role="option" id="suggestion-${i}" aria-selected="false" data-id="${o.id}" data-index="${i}"><span><strong>${escapeHtml(o.name)}</strong><br><small>${escapeHtml(o.law)}</small></span><small>Välj</small></button>`).join("");
+    box.innerHTML = list.map((o,i) => `<button type="button" class="suggestion" role="option" tabindex="-1" id="suggestion-${i}" aria-selected="false" data-id="${o.id}"><span><strong>${escapeHtml(o.name)}</strong><br><small>${escapeHtml(o.law)}</small></span><small>Välj</small></button>`).join("");
     box.hidden = false;
     setExpanded(true);
   }
@@ -1756,8 +1767,7 @@
     selectedOffence = offences.find(o => o.id === id) || null;
     if (!selectedOffence) return;
     $("#offenceSearch").value = selectedOffence.name;
-    $("#suggestions").hidden = true;
-    setExpanded(false);
+    closeSuggestions();
     $("#selectedOffence").hidden = false;
     $("#selectedName").textContent = selectedOffence.name;
     $("#selectedLaw").textContent = selectedOffence.law;
@@ -1769,8 +1779,7 @@
     selectedOffence = null;
     $("#offenceSearch").value = "";
     $("#selectedOffence").hidden = true;
-    $("#suggestions").hidden = true;
-    setExpanded(false);
+    closeSuggestions();
   }
 
   function checklistItemHtml(item, group, index) {
@@ -2054,7 +2063,7 @@
     $("#decisionTemplateText").value = decisionTemplate(f,selectedOffence,lastGenerated.queue[0]);
     $("#results").hidden = false;
     setTimeout(() => {
-      $("#results").scrollIntoView?.({behavior:"smooth", block:"start"});
+      $("#results").scrollIntoView?.({behavior:scrollBehavior(), block:"start"});
       $("#resultTitle").focus({preventScroll:true});
     }, 30);
   }
@@ -2187,18 +2196,34 @@
     search.addEventListener("input", e => { selectedOffence = null; $("#selectedOffence").hidden = true; renderSuggestions(e.target.value); });
     search.addEventListener("focus", e => { if (e.target.value.trim()) renderSuggestions(e.target.value); });
     search.addEventListener("keydown", e => {
-      const options = $$(".suggestion", $("#suggestions"));
+      const box = $("#suggestions");
+      if (e.key === "Escape" && (!box.hidden || $("#offenceSearchStatus").textContent)) {
+        e.preventDefault();
+        closeSuggestions();
+        return;
+      }
+      if (box.hidden && ["ArrowDown", "ArrowUp"].includes(e.key)) renderSuggestions(search.value);
+      if (box.hidden) return;
+      const options = $$(".suggestion", box);
       if (!options.length) return;
       if (e.key === "ArrowDown") { e.preventDefault(); suggestionIndex = Math.min(options.length-1, suggestionIndex+1); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); suggestionIndex = Math.max(0, suggestionIndex-1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); suggestionIndex = suggestionIndex < 0 ? options.length - 1 : Math.max(0, suggestionIndex-1); }
       else if (e.key === "Enter" && suggestionIndex >= 0) { e.preventDefault(); options[suggestionIndex].click(); return; }
-      else if (e.key === "Escape") { $("#suggestions").hidden = true; setExpanded(false); return; }
+      else { return; }
       options.forEach((o,i)=>{ const active = i===suggestionIndex; o.classList.toggle("active",active); o.setAttribute("aria-selected", String(active)); });
       const current = options[suggestionIndex];
       if (current) { current.scrollIntoView({block:"nearest"}); search.setAttribute("aria-activedescendant", current.id); }
     });
-    $("#suggestions").addEventListener("click", e => { const btn=e.target.closest(".suggestion"); if(btn) chooseOffence(btn.dataset.id); });
-    document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) { $("#suggestions").hidden = true; setExpanded(false); } });
+    const searchWrap = search.closest(".search-wrap");
+    $("#suggestions").addEventListener("mousedown", e => { if (e.target.closest(".suggestion")) e.preventDefault(); });
+    $("#suggestions").addEventListener("click", e => {
+      const option = e.target.closest(".suggestion");
+      if (!option) return;
+      search.focus();
+      chooseOffence(option.dataset.id);
+    });
+    searchWrap.addEventListener("focusout", e => { if (!searchWrap.contains(e.relatedTarget)) closeSuggestions(); });
+    document.addEventListener("click", e => { if (!searchWrap.contains(e.target)) closeSuggestions(); });
 
     $("#measureFilters").addEventListener("click", e => {
       const btn = e.target.closest(".chip-btn"); if (!btn) return;
